@@ -7,29 +7,32 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-
+    <div class="paper-grain" aria-hidden="true"></div>
+    <div class="doodle doodle-star" aria-hidden="true">✳</div>
+    <div class="doodle doodle-heart" aria-hidden="true">♡</div>
+    <div class="doodle doodle-flower" aria-hidden="true">✿</div>
     <div id="candy-rain"></div>
 
     <div class="container">
         <div class="card">
+            <div class="tape tape-top" aria-hidden="true"></div>
+            <div class="eyebrow">✦ маленький подарок для тебя ✦</div>
             <h1>💚 С наступающим Днём Рождения! 💚</h1>
-
             <div class="hearts">🍬 💚 🍭 💚 🍬</div>
 
             <p>Дорогая <b>{{ name }}</b>, моя <b>{{ nickname }}</b>!</p>
 
             <div class="age-badge">Скоро тебе {{ age }} лет! </div>
-
-                       <div class="letter">
+            <div class="letter">
+                <span class="letter-mark" aria-hidden="true">✎</span>
                 <p>Я обещал тебе на 1 ноября сюрприз. Так вот, я сделал этот сайт как <b>подарок</b> 💚</p>
                 <p>Я над ним работал немало, и вот рассказываю, что будет тебя ждать:</p>
                 <p>Тебя будут ждать прикольные подарки каждую субботу, моя мама не оценила подарки каждый день, по этому как-то так, и надеюсь тебе понравится)</p>
                 <p>Так вооот, извини что так получилось мне жалко что я не смогу подарить тебе то, что ты хотела, и с наступающим днем рождения! 🎉</p>
                 <p class="hint">💡 И я оставил тебе пасхалки — найди их </p>
-            </div> 
-
+            </div>
             <div class="tomorrow-badge">
-                🎁 В субботу будет ещё один подарок! 🎁
+                <span>🎁</span> В субботу будет ещё один подарок! <span>🎁</span>
             </div>
 
             <button class="surprise-btn" onclick="showSurprise()">
@@ -40,28 +43,27 @@
                 💌 Ты — самое лучшее, что случилось со мной.<br>
                 Спасибо, что ты есть, моя Конфетка! 💚
             </div>
-
             {% if is_birthday %}
                 <p class="counter">🎊 Сегодня твой день! 🎊</p>
             {% else %}
                 <p class="counter">До Дня Рождения осталось: {{ days_left }} дн. 🎂</p>
             {% endif %}
+            <div class="card-footnote">сделано с любовью и капелькой волшебства</div>
+            <div class="tape tape-bottom" aria-hidden="true"></div>
         </div>
 
         <div class="game-card quiz-container">
+            <div class="section-kicker">✦ проверка памяти ✦</div>
             <h2>💚 Насколько хорошо ты знаешь нас?</h2>
             <p class="game-desc">Проверим твою память и внимание 😉</p>
-
             <div id="quiz-start">
                 <button class="surprise-btn" onclick="startQuiz()">Начать квиз</button>
             </div>
-
             <div id="quiz-content" style="display: none;">
                 <h3 id="question-text" style="color: #1e7d4f; margin-bottom: 20px; font-size: 22px;"></h3>
                 <div id="options-container" style="display: flex; flex-direction: column; gap: 10px; max-width: 400px; margin: 0 auto;"></div>
                 <p id="quiz-result" style="margin-top: 20px; font-weight: bold; font-size: 20px; min-height: 30px;"></p>
             </div>
-
             <div id="quiz-end" style="display: none;">
                 <h3 style="color: #d6336c; font-size: 26px; margin-bottom: 15px;">Квиз пройден!</h3>
                 <p id="final-score" style="font-size: 22px; color: #1e7d4f; font-weight: bold; margin-bottom: 20px;"></p>
@@ -70,19 +72,22 @@
             </div>
         </div>
 
-        <div class="easter-eggs">
-            <span class="egg" id="egg1" title="?">🥚</span>
-            <span class="egg" id="egg2" title="?">🥚</span>
-            <span class="egg" id="egg3" title="?">🥚</span>
-            <span class="egg" id="egg4" title="?">🥚</span>
-            <span class="egg" id="egg5" title="?">🥚</span>
+        <div class="egg-area">
+            <div class="section-kicker">✦ секретики спрятаны здесь ✦</div>
+            <div class="easter-eggs">
+                <span class="egg" id="egg1" title="?">🥚</span>
+                <span class="egg" id="egg2" title="?">🥚</span>
+                <span class="egg" id="egg3" title="?">🥚</span>
+                <span class="egg" id="egg4" title="?">🥚</span>
+                <span class="egg" id="egg5" title="?">🥚</span>
+            </div>
+            <p class="eggs-found">Найдено пасхалок: <b id="eggs-count">0</b> / 5</p>
         </div>
-
-        <p class="eggs-found">Найдено пасхалок: <b id="eggs-count">0</b> / 5</p>
     </div>
 
     <div id="egg-popup" class="egg-popup">
         <div class="egg-popup-content">
+            <div class="popup-sparkle" aria-hidden="true">✧</div>
             <h3 id="egg-title">🥚</h3>
             <p id="egg-text"></p>
             <button class="surprise-btn small" onclick="closeEgg()">Закрыть</button>
@@ -93,7 +98,6 @@
         // ===== ПАДАЮЩИЕ КОНФЕТКИ =====
         const candies = ['🍬', '🍭', '🍫', '🧁', '💚', '🎀', '🎈', '✨'];
         const rainContainer = document.getElementById('candy-rain');
-
         for (let i = 0; i < 25; i++) {
             const el = document.createElement('div');
             el.className = 'candy-rain';
@@ -104,12 +108,10 @@
             el.style.fontSize = (20 + Math.random() * 20) + 'px';
             rainContainer.appendChild(el);
         }
-
         // ===== СЮРПРИЗ-КНОПКА =====
         function showSurprise() {
             document.getElementById('surprise').classList.add('show');
         }
-
         // ===== ПАСХАЛКИ =====
         const eggs = [
             { title: '🥚 Пасхалка #1', text: '💚 я хочу сказать тебе, сасибо что ты вообще у меня есть.' },
@@ -118,7 +120,6 @@
             { title: '🥚 Пасхалка #4', text: '🎁 Подсказка: следующий подарок будет связан с твоим любимым цветом 💚' },
             { title: '🥚 Пасхалка #5', text: '💖 Ты нашла все пасхалки! просто я так и не понял как сделать другие посхалки,так вот, с наступающим днем рождения, извини что так мало🎉' }
         ];
-
         let eggsFound = 0;
         const eggsFoundSet = new Set();
 
@@ -127,7 +128,6 @@
                 if (eggsFoundSet.has(index)) return;
                 eggsFoundSet.add(index);
                 eggsFound++;
-
                 document.getElementById('egg-title').textContent = eggs[index].title;
                 document.getElementById('egg-text').textContent = eggs[index].text;
                 document.getElementById('egg-popup').classList.add('show');
@@ -139,11 +139,9 @@
                 if (eggsFound === eggs.length) spawnManyConfetti();
             });
         });
-
         function closeEgg() {
             document.getElementById('egg-popup').classList.remove('show');
         }
-
         // ===== СЕКРЕТНОЕ: нажми 5 раз на заголовок =====
         let h1Clicks = 0;
         document.querySelector('h1').addEventListener('click', () => {
@@ -156,7 +154,6 @@
                 h1Clicks = 0;
             }
         });
-
         // ===== СЕКРЕТНОЕ: введи "конфетка" =====
         let typed = '';
         document.addEventListener('keydown', e => {
@@ -170,7 +167,6 @@
                 typed = '';
             }
         });
-
         // ===== КВИЗ =====
         const quizData = [
             { question: "Какой у меня цвет глаз?", options: ["Карий-зеленый", "Карий", "Зеленые"], correct: 0 },
@@ -178,7 +174,6 @@
             { question: "Где мы в первый раз погуляли?", options: ["В парке", "Около речки", "Около твоего дома"], correct: 1 },
             { question: "Что я написал первым в нашем чате?", options: ["пр", "мдо", "чо"], correct: 1 }
         ];
-
         let currentQuestion = 0;
         let score = 0;
 
@@ -187,14 +182,13 @@
             document.getElementById('quiz-content').style.display = 'block';
             loadQuestion();
         }
-
         function loadQuestion() {
             const q = quizData[currentQuestion];
             document.getElementById('question-text').textContent = (currentQuestion + 1) + ". " + q.question;
-            
+
             const optionsContainer = document.getElementById('options-container');
             optionsContainer.innerHTML = '';
-            
+
             q.options.forEach((opt, index) => {
                 const btn = document.createElement('button');
                 btn.className = 'surprise-btn small';
@@ -207,13 +201,12 @@
                 optionsContainer.appendChild(btn);
             });
         }
-
         function checkAnswer(selected, btn) {
             const q = quizData[currentQuestion];
             const resultText = document.getElementById('quiz-result');
-            
+
             document.querySelectorAll('#options-container button').forEach(b => b.disabled = true);
-            
+
             if (selected === q.correct) {
                 score++;
                 btn.style.background = '#a8e6a8';
@@ -226,7 +219,6 @@
                 resultText.textContent = '❌ Не угадала!';
                 resultText.style.color = '#d6336c';
             }
-
             setTimeout(() => {
                 currentQuestion++;
                 if (currentQuestion < quizData.length) {
@@ -237,13 +229,12 @@
                 }
             }, 1500);
         }
-
         function endQuiz() {
             document.getElementById('quiz-content').style.display = 'none';
             document.getElementById('quiz-end').style.display = 'block';
-            
+
             document.getElementById('final-score').textContent = "Твой результат: " + score + " из " + quizData.length;
-            
+
             let msg = "";
             if (score === quizData.length) {
                 msg = "💌 Ты знаешь меня лучше всех. Спасибо, что ты есть, Конфетка! Я тебя очень люблю. 💚";
@@ -253,10 +244,9 @@
                 msg = "💌 Ну и память у тебя... Но я все равно тебя люблю, куда деваться! 😂💚";
             }
             document.getElementById('final-message').textContent = msg;
-            
+
             spawnManyConfetti();
         }
-
         // ===== КОНФЕТТИ =====
         function spawnConfetti() {
             const el = document.createElement('div');
@@ -268,7 +258,6 @@
             rainContainer.appendChild(el);
             setTimeout(() => el.remove(), 3000);
         }
-
         function spawnManyConfetti() {
             for (let i = 0; i < 40; i++) {
                 setTimeout(() => spawnConfetti(), i * 40);
